@@ -1,0 +1,7 @@
+from building import *
+import os
+
+cwd = GetCurrentDir()
+group = DefineGroup('Apps/Samples/CANSmoke', Glob(os.path.join('src', '*.c')),
+                    depend=['RT_USING_CAN_SMOKE'], CPPPATH=[cwd])
+Return('group')

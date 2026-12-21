@@ -1,0 +1,23 @@
+#ifndef A01_MATRIX_COMMON_CONFIG_H__
+#define A01_MATRIX_COMMON_CONFIG_H__
+
+#define A01_MATRIX_FAL_BOOT_SIZE      (64 * 1024)
+#define A01_MATRIX_FAL_BL_PARAMS_SIZE (64 * 1024)
+#define A01_MATRIX_FAL_APP_SIZE       (384 * 1024)
+
+/* clang-format off */
+#define A01_MATRIX_FAL_BOOT_OFFSET 0
+#define A01_MATRIX_FAL_BL_PARAMS_OFFSET         (A01_MATRIX_FAL_BOOT_OFFSET + A01_MATRIX_FAL_BOOT_SIZE)
+#define A01_MATRIX_FAL_APP_OFFSET               (A01_MATRIX_FAL_BL_PARAMS_OFFSET + A01_MATRIX_FAL_BL_PARAMS_SIZE)
+
+#define FAL_PART_TABLE \
+    {{FAL_PART_MAGIC_WORD, "boot",      "onchip_flash", A01_MATRIX_FAL_BOOT_OFFSET,      A01_MATRIX_FAL_BOOT_SIZE}, \
+     {FAL_PART_MAGIC_WORD, "bl_params", "onchip_flash", A01_MATRIX_FAL_BL_PARAMS_OFFSET, A01_MATRIX_FAL_BL_PARAMS_SIZE}, \
+     {FAL_PART_MAGIC_WORD, "app",       "onchip_flash", A01_MATRIX_FAL_APP_OFFSET,       A01_MATRIX_FAL_APP_SIZE}}
+/* clang-format on */
+
+/* UART2 升级监听及业务打开方式；console UART1 不消费此宏。 */
+#define CONFIG_UART2_OPEN_FLAGS                                                        \
+    (RT_DEVICE_FLAG_RDWR | RT_SERIAL_RX_NON_BLOCKING | RT_SERIAL_TX_NON_BLOCKING)
+
+#endif

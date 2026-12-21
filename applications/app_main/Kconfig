@@ -1,0 +1,3 @@
+config RT_USING_APP_MAIN
+	bool "Build the product main application"
+	default n

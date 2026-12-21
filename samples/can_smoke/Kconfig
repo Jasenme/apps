@@ -1,0 +1,4 @@
+config RT_USING_CAN_SMOKE
+	bool "Build the CAN1/CAN2 smoke-test command"
+	depends on RT_USING_CAN && BSP_USING_CAN1 && BSP_USING_CAN2
+	default n

@@ -1,0 +1,46 @@
+"""MPU6050 to ULog sample application."""
+import copy
+import os
+
+from building import *
+
+Import('SDK_ROOT SDK_BUILD_ROOT PRODUCT_DEFINES env')
+
+objs = []
+if 'RT_USING_ULOG_MPU6050' not in PRODUCT_DEFINES:
+    Return('objs')
+
+directory = GetCurrentDir()
+generated_directory = os.path.join(SDK_BUILD_ROOT, 'generated', 'uorb')
+
+
+def clone_compile_environment():
+    clone = env.Clone()
+    if GetOption('cdb') and utils.VerTuple(SCons.__version__) >= (4, 0, 0):
+        builder_proxy = clone['BUILDERS']['StaticObject']
+        builder = copy.copy(builder_proxy.builder)
+        builder.emitter = copy.copy(builder.emitter)
+        isolated_builder = type(builder_proxy)(builder, copy.copy(builder_proxy.cmdgen))
+        clone['BUILDERS']['StaticObject'] = isolated_builder
+        clone['BUILDERS']['Object'] = isolated_builder
+        if 'SharedObject' in clone['BUILDERS']:
+            shared_proxy = clone['BUILDERS']['SharedObject']
+            shared_builder = copy.copy(shared_proxy.builder)
+            shared_builder.emitter = copy.copy(shared_builder.emitter)
+            clone['BUILDERS']['SharedObject'] = type(shared_proxy)(
+                shared_builder, copy.copy(shared_proxy.cmdgen))
+        clone.Tool('compilation_db')
+    return clone
+
+
+sample_env = clone_compile_environment()
+sample_env.AppendUnique(CPPPATH=[
+    directory,
+    os.path.join(SDK_ROOT, 'platform', 'components', 'recorder', 'include'),
+    os.path.join(SDK_ROOT, 'platform', 'components', 'uorb', 'include'),
+    generated_directory,
+])
+objs += sample_env.Object(
+    target=os.path.join(SDK_BUILD_ROOT, 'objects', 'ulog_mpu6050.o'),
+    source=os.path.join(directory, 'ulog_mpu6050.c'))
+Return('objs')

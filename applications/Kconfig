@@ -1,0 +1,6 @@
+menu "Product application"
+
+rsource "app_main/Kconfig"
+rsource "sdcard/Kconfig"
+
+endmenu

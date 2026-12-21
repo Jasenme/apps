@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "product": "a01-matrix",
+  "product_id": 40961,
+  "board": "a01-matrix-reference",
+  "mcu": "STM32F407ZG",
+  "rtos": "rt-thread",
+  "cases": {
+    "TC-PROD-A01-OTA-002": {
+      "requirement_id": "REQ-PROD-A01-OTA-001",
+      "scenario": "application-ota-valid",
+      "environment": "board",
+      "security_policy": "debug_unsigned",
+      "baseline_version": null,
+      "target_version": "0.1.6",
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-004": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-reject-truncated",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "truncated",
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true,
+      "host_preflight_bypass_required": true
+    },
+    "TC-PROD-A01-OTA-009": {
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "scenario": "application-ota-unconfirmed-trial-rollback",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "target_version": "0.1.7",
+      "trial_boot_attempts": 3,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-011": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-reject-corrupt-payload",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "corrupt-payload",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-012": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-reject-wrong-product",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "wrong-product-id",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-013": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-reject-invalid-signature",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "invalid-signature",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-014": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-reject-wrong-encryption-key",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "wrong-encryption-key",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-015": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-reject-signature-only",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "signature-only",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-016": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-reject-encryption-only",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "encryption-only",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-017": {
+      "requirement_id": "REQ-PROD-A01-OTA-001",
+      "scenario": "application-ota-valid-release-package",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "target_version": "0.1.5",
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-018": {
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "scenario": "application-ota-reject-lower-rollback-counter",
+      "environment": "board",
+      "security_policy": "debug_unsigned",
+      "baseline_version": null,
+      "invalid_package": "lower-rollback-counter",
+      "host_preflight_bypass_required": true,
+      "recovery_package_case_id": "TC-PROD-A01-OTA-002",
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-019": {
+      "requirement_id": "REQ-PROD-A01-OTA-005",
+      "scenario": "application-ota-reset-during-transfer",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "interrupt_after_block": 100,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-020": {
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "scenario": "application-ota-release-reject-lower-rollback-counter",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "baseline_version": null,
+      "invalid_package": "lower-rollback-counter",
+      "host_preflight_bypass_required": true,
+      "recovery_package_case_id": "TC-PROD-A01-OTA-017",
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-021": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-debug-reject-signature-only",
+      "environment": "board",
+      "security_policy": "debug_unsigned",
+      "baseline_version": null,
+      "invalid_package": "signature-only",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-022": {
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "scenario": "application-ota-debug-reject-encryption-only",
+      "environment": "board",
+      "security_policy": "debug_unsigned",
+      "baseline_version": null,
+      "invalid_package": "encryption-only",
+      "host_preflight_bypass_required": true,
+      "request_bootloader": true,
+      "channels": {
+        "startup_log": "uart1",
+        "upgrade": "uart2"
+      },
+      "required_actions": [
+        "uart_transmit",
+        "reset"
+      ],
+      "reset_authorization_required": true
+    },
+    "TC-PROD-A01-OTA-023": {
+      "requirement_id": "REQ-PROD-A01-OTA-006",
+      "scenario": "application-ota-cold-start-verification-timing",
+      "environment": "board",
+      "security_policy": "release_signed_encrypted",
+      "cold_start_samples": 10,
+      "channels": {
+        "startup_log": "uart1"
+      },
+      "required_actions": [
+        "reset"
+      ],
+      "reset_authorization_required": true
+    }
+  }
+}

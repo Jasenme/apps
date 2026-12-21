@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "tasks": [],
+  "analysis": {
+    "thread_cpu_warning_percent": 80,
+    "interrupt_rate_warning_hz": 10000,
+    "interrupt_share_warning_percent": 20,
+    "interrupt_duration_warning_us": 100
+  },
+  "thread_expectations": [
+    {"name": "trace_ctl", "expected_dispatch_rate_hz": 5,
+     "tolerance_percent": 25, "max_cpu_share_percent": 1},
+    {"name": "upgrade", "expected_dispatch_rate_hz": 200,
+     "tolerance_percent": 25, "max_cpu_share_percent": 2,
+     "expect_idle_blocking": true, "min_blocked_share_percent": 95},
+    {"name": "tidle0", "max_cpu_share_percent": 100},
+    {"name": "tshell", "max_cpu_share_percent": 80,
+     "expect_idle_blocking": true, "min_blocked_share_percent": 50}
+  ],
+  "interrupt_expectations": [
+    {"exception_number": 15, "name": "SysTick", "expected_rate_hz": 1000,
+     "tolerance_percent": 5, "max_rate_hz": 5000,
+     "max_cpu_share_percent": 10, "max_duration_us": 50}
+  ]
+}

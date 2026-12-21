@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "product": "a01-matrix",
+  "cases": [
+    {
+      "id": "TC-PROD-A01-OTA-001",
+      "requirement_id": "REQ-PROD-A01-OTA-001",
+      "title": "宿主：安装有效应用镜像",
+      "environment": "host",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-001",
+      "configuration": {
+        "root": "sdk",
+        "path": "crapcheck.yaml",
+        "profile": "upgrade_application_ota"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_ota.c",
+          "symbol": "test_TC_PROD_A01_OTA_001_loader_installs_valid_target_image"
+        },
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_install.py",
+          "symbol": "test_signed_install_and_rejections"
+        }
+      ],
+      "executor": {
+        "kind": "host_aggregate",
+        "root": "sdk",
+        "path": "platform/scripts/testing/host/runner.py"
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-002",
+      "requirement_id": "REQ-PROD-A01-OTA-001",
+      "title": "真板：安装有效应用镜像",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-002",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-002"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-002] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-003",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "宿主：拒绝截断镜像并保留基线",
+      "environment": "host",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-003",
+      "configuration": {
+        "root": "sdk",
+        "path": "crapcheck.yaml",
+        "profile": "upgrade_application_ota"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_ota.c",
+          "symbol": "test_TC_PROD_A01_OTA_003_loader_rejects_truncated_package_and_keeps_baseline"
+        },
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_install.py",
+          "symbol": "test_signed_install_and_rejections"
+        }
+      ],
+      "executor": {
+        "kind": "host_aggregate",
+        "root": "sdk",
+        "path": "platform/scripts/testing/host/runner.py"
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-004",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：拒绝截断镜像并保留基线",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-004",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-004"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-004] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-005",
+      "requirement_id": "REQ-PROD-A01-OTA-003",
+      "title": "宿主：策略与加密签名组合",
+      "environment": "host",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-005",
+      "configuration": {
+        "root": "sdk",
+        "path": "crapcheck.yaml",
+        "profile": "upgrade_application_ota"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_install.py",
+          "symbol": "test_signed_install_and_rejections"
+        }
+      ],
+      "executor": {
+        "kind": "host_aggregate",
+        "root": "sdk",
+        "path": "platform/scripts/testing/host/runner.py"
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-006",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "宿主：篡改和身份异常拒绝",
+      "environment": "host",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-006",
+      "configuration": {
+        "root": "sdk",
+        "path": "crapcheck.yaml",
+        "profile": "upgrade_application_ota"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_install.py",
+          "symbol": "test_signed_install_and_rejections"
+        }
+      ],
+      "executor": {
+        "kind": "host_aggregate",
+        "root": "sdk",
+        "path": "platform/scripts/testing/host/runner.py"
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-007",
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "title": "宿主：防回滚与试启动回退",
+      "environment": "host",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-007",
+      "configuration": {
+        "root": "sdk",
+        "path": "crapcheck.yaml",
+        "profile": "upgrade_application_ota"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_install.py",
+          "symbol": "test_signed_install_and_rejections"
+        }
+      ],
+      "executor": {
+        "kind": "host_aggregate",
+        "root": "sdk",
+        "path": "platform/scripts/testing/host/runner.py"
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-008",
+      "requirement_id": "REQ-PROD-A01-OTA-005",
+      "title": "宿主：安装中断恢复边界",
+      "environment": "host",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-008",
+      "configuration": {
+        "root": "sdk",
+        "path": "crapcheck.yaml",
+        "profile": "upgrade_application_ota"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_install.py",
+          "symbol": "test_signed_install_and_rejections"
+        }
+      ],
+      "executor": {
+        "kind": "host_aggregate",
+        "root": "sdk",
+        "path": "platform/scripts/testing/host/runner.py"
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-009",
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "title": "真板：未确认候选达到启动上限后回滚",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-009",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-009"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-009] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-010",
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "title": "宿主：确认候选并提交 rollback counter",
+      "environment": "host",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-010",
+      "configuration": {
+        "root": "sdk",
+        "path": "crapcheck.yaml",
+        "profile": "upgrade_application_ota"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "platform/tests/components/upgrade/loader/host/test_loader_install.py",
+          "symbol": "test_signed_install_and_rejections"
+        }
+      ],
+      "executor": {
+        "kind": "host_aggregate",
+        "root": "sdk",
+        "path": "platform/scripts/testing/host/runner.py"
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-011",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：拒绝损坏负载",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-011",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-011"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-011] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-012",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：拒绝错误产品身份",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-012",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-012"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-012] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-013",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：release 拒绝无效签名",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-013",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-013"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-013] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-014",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：release 拒绝错误 AES 密钥",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-014",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-014"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-014] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-015",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：release 拒绝仅签名包",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-015",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-015"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-015] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-016",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：release 拒绝仅加密包",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-016",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-016"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-016] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-017",
+      "requirement_id": "REQ-PROD-A01-OTA-001",
+      "title": "真板：release 加密签名包升级",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-017",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-017"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-017] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-018",
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "title": "真板：拒绝低 rollback counter",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-018",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-018"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-018] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-019",
+      "requirement_id": "REQ-PROD-A01-OTA-005",
+      "title": "真板：UART2 传输中断后恢复基线",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-019",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-019"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-019] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-020",
+      "requirement_id": "REQ-PROD-A01-OTA-004",
+      "title": "真板：release 拒绝低 rollback counter",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-020",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-020"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-020] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-021",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：debug 拒绝仅签名包",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-021",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-021"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-021] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-022",
+      "requirement_id": "REQ-PROD-A01-OTA-002",
+      "title": "真板：debug 拒绝仅加密包",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-022",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-022"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-022] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-OTA-023",
+      "requirement_id": "REQ-PROD-A01-OTA-006",
+      "title": "真板：10 次冷启动 Boot 验签耗时",
+      "environment": "board",
+      "document": "tests/cases/a01-matrix/application-ota.md#TC-PROD-A01-OTA-023",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-f407.json",
+        "selector": "cases.TC-PROD-A01-OTA-023"
+      },
+      "implementation": [
+        {
+          "root": "product",
+          "path": "tests/scripts/a01-matrix/application-ota/case.py",
+          "symbol": "CASES[TC-PROD-A01-OTA-023] -> run(context)"
+        }
+      ],
+      "executor": {
+        "kind": "hardware",
+        "root": "sdk",
+        "path": "platform/scripts/testing/hardware/runner.py",
+        "reset_authorization_required": true
+      }
+    },
+    {
+      "id": "TC-PROD-A01-CAN-RENODE-001",
+      "requirement_id": "REQ-PROD-A01-CAN-001",
+      "title": "仿真：STM32F407 CAN1/CAN2 双向收发",
+      "environment": "simulation",
+      "document": "tests/cases/a01-matrix/can.md#TC-PROD-A01-CAN-RENODE-001",
+      "configuration": {
+        "root": "product",
+        "path": "tests/profiles/a01-matrix-renode-can.json",
+        "profile": "renode-can-smoke"
+      },
+      "implementation": [
+        {
+          "root": "sdk",
+          "path": "apps/samples/can_smoke/src/can_smoke.c",
+          "symbol": "CAN_RENODE:CAN1_TO_CAN2:PASS"
+        },
+        {
+          "root": "product",
+          "path": "products/a01-matrix/renode.markers",
+          "symbol": "CAN_RENODE:CAN1_TO_CAN2:PASS"
+        }
+      ],
+      "executor": {
+        "kind": "simulation",
+        "root": "sdk",
+        "path": "platform/scripts/testing/simulation/runner.py"
+      }
+    }
+  ]
+}

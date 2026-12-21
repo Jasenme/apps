@@ -1,0 +1,5 @@
+from building import *
+
+cwd = GetCurrentDir()
+group = DefineGroup('Apps/AppMain', ['app_main.c'], depend=['RT_USING_APP_MAIN'], CPPPATH=[cwd])
+Return('group')

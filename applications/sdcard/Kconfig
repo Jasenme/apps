@@ -1,0 +1,6 @@
+config RT_USING_APP_SDCARD
+	bool "Mount the product SD card during application initialization"
+	depends on BSP_USING_SDIO && RT_USING_ULOG
+	select RT_USING_DFS
+	select RT_USING_DFS_ELMFAT
+	default n

@@ -1,0 +1,11 @@
+# a01-matrix RT-Thread startup and CAN1-to-CAN2/CAN2-to-CAN1 smoke markers.
+machine a01-matrix
+console usart1
+duration_s 6
+can_hub can1 can2
+
+marker rt-thread Thread Operating System optional
+marker hello hello RT-Thread app started. required
+marker can1-to-can2 CAN_RENODE:CAN1_TO_CAN2:PASS required
+marker can2-to-can1 CAN_RENODE:CAN2_TO_CAN1:PASS required
+marker can-passed CAN_RENODE:PASS required

@@ -1,0 +1,16 @@
+{
+  "name": "renode-can-smoke",
+  "product": "a01-matrix",
+  "target": "app",
+  "config": {
+    "CONFIG_BSP_USING_CAN1": "y",
+    "CONFIG_RT_USING_CAN_SMOKE": "y",
+    "CONFIG_BSP_USING_SDIO": "n",
+    "CONFIG_RT_USING_APP_SDCARD": "n"
+  },
+  "limitations": [
+    "Renode CANHub verifies modeled frame exchange, not electrical bus behavior.",
+    "SDIO is disabled because the a01-matrix Renode platform has no SDIO model.",
+    "A board run is required for physical CAN pins and transceiver validation."
+  ]
+}

@@ -1,0 +1,15 @@
+# apps/samples/ 收集入口(#149 架构调整):测试/示例 app 目录。
+# 每个示例应用通过自己的 SConscript 加入 RT-Thread 构建；产品应用由 BSP
+# SConstruct 直接收集。
+
+import os
+from building import *
+
+objs = []
+cwd = GetCurrentDir()
+
+for item in os.listdir(cwd):
+    if os.path.isfile(os.path.join(cwd, item, 'SConscript')):
+        objs = objs + SConscript(os.path.join(item, 'SConscript'))
+
+Return('objs')

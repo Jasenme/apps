@@ -1,0 +1,10 @@
+{
+  "sdk_root": "..",
+  "defaults": {
+    "product_dir": "products/{PRODUCT}",
+    "application_dir": "applications"
+  },
+  "products": {
+    "a01-matrix": {}
+  }
+}

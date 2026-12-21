@@ -1,0 +1,13 @@
+# apps/applications/ 收集入口：产品可通过 .conf 选择应用模块。
+
+import os
+from building import *
+
+objs = []
+cwd = GetCurrentDir()
+
+for item in os.listdir(cwd):
+    if os.path.isfile(os.path.join(cwd, item, 'SConscript')):
+        objs += SConscript(os.path.join(item, 'SConscript'))
+
+Return('objs')

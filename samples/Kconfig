@@ -1,0 +1,8 @@
+menu "SDK samples"
+
+rsource "hello/Kconfig"
+rsource "can_smoke/Kconfig"
+rsource "nor_smoke/Kconfig"
+rsource "ulog_mpu6050/Kconfig"
+
+endmenu

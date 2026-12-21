@@ -1,0 +1,13 @@
+from building import *
+import os
+
+# 示例应用通过产品 .conf 中 RT_USING_<APP> 选项启用。
+# apps/samples/SConscript 遍历收集(apps/ 下仅 products/ 为产品面,由 SConstruct 直接收集)。
+
+cwd = GetCurrentDir()
+src = Glob(os.path.join('src', '*.c'))
+
+group = DefineGroup('Apps/Samples/Hello', src, depend=['RT_USING_APP_HELLO'], CPPPATH=[
+    os.path.join(cwd, 'inc'),
+])
+Return('group')

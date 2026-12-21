@@ -1,0 +1,4 @@
+config RT_USING_ULOG_MPU6050
+	bool "Record MPU6050 sensor data as ULog"
+	depends on SDK_ULOG_RECORDER && SDK_ULOG_RECORDER_DFS && SDK_ULOG_UORB && DRV_MPU6050 && RT_USING_SENSOR
+	default n

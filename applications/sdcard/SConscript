@@ -1,0 +1,10 @@
+from building import *
+
+cwd = GetCurrentDir()
+group = DefineGroup(
+    'Apps/SdCard',
+    ['sdcard.c'],
+    depend=['RT_USING_APP_SDCARD'],
+    CPPPATH=[cwd],
+)
+Return('group')
