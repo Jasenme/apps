@@ -1,0 +1,6 @@
+from building import *
+
+cwd = GetCurrentDir()
+src = ['main.cpp', 'topics.c']
+group = DefineGroup('Phoenix5Smoke', src, depend=[''], CPPPATH=[cwd])
+Return('group')

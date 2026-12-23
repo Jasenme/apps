@@ -5,6 +5,9 @@
     "application_dir": "applications"
   },
   "products": {
-    "a01-matrix": {}
+    "a01-matrix": {},
+    "phoenix5-h743": {
+      "application_dir": "applications/phoenix5_smoke"
+    }
   }
 }
