@@ -1,5 +1,5 @@
 {
-  "sdk_root": "..",
+  "sdk_root": "../rtos-sdk",
   "defaults": {
     "product_dir": "products/{PRODUCT}",
     "application_dir": "applications"
