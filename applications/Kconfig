@@ -2,5 +2,6 @@ menu "Product application"
 
 rsource "app_main/Kconfig"
 rsource "sdcard/Kconfig"
+rsource "phoenix5_smoke/Kconfig"
 
 endmenu

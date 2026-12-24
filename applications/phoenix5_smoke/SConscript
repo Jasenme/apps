@@ -1,5 +1,11 @@
 from building import *
 
+Import('PRODUCT_DEFINES')
+
+objs = []
+if 'RT_USING_APP_PHOENIX5_SMOKE' not in PRODUCT_DEFINES:
+    Return('objs')
+
 cwd = GetCurrentDir()
 src = ['main.cpp', 'topics.c']
 group = DefineGroup('Phoenix5Smoke', src, depend=[''], CPPPATH=[cwd])
