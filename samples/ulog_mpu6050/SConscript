@@ -36,8 +36,8 @@ def clone_compile_environment():
 sample_env = clone_compile_environment()
 sample_env.AppendUnique(CPPPATH=[
     directory,
-    os.path.join(SDK_ROOT, 'platform', 'components', 'recorder', 'include'),
-    os.path.join(SDK_ROOT, 'platform', 'components', 'uorb', 'include'),
+    os.path.join(SDK_ROOT, 'platform', 'components', 'osal'),
+    os.path.join(SDK_ROOT, 'platform', 'components', 'uorb'),
     generated_directory,
 ])
 objs += sample_env.Object(

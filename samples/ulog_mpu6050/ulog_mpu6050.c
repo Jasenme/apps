@@ -5,9 +5,10 @@
 #define LOG_TAG "ulog_mpu6050"
 #include <rtdbg.h>
 
-#include "uorb_messages.h"
-#include "recorder.h"
 #include "uorb.h"
+#include "msg_header/mpu6050_sample.h"
+
+ORB_DEFINE(mpu6050_sample);
 
 #define MPU6050_SAMPLE_RATE_HZ 20U
 
@@ -30,7 +31,7 @@ static void sample_thread(void *parameter)
     struct rt_sensor_data accel_data;
     struct rt_sensor_data gyro_data;
     struct rt_sensor_data temperature_data;
-    mpu6050_sample_t message;
+    mpu6050_sample_s message;
 
     (void)parameter;
     for (;;)
@@ -44,7 +45,7 @@ static void sample_thread(void *parameter)
             continue;
         }
 
-        message.timestamp = recorder_time_us();
+        message.timestamp = (uint64_t)rt_tick_get_millisecond() * 1000ULL;
         message.accel_mg[0] = accel_data.data.acce.x;
         message.accel_mg[1] = accel_data.data.acce.y;
         message.accel_mg[2] = accel_data.data.acce.z;
@@ -52,7 +53,7 @@ static void sample_thread(void *parameter)
         message.gyro_mdps[1] = gyro_data.data.gyro.y;
         message.gyro_mdps[2] = gyro_data.data.gyro.z;
         message.temperature_centi_c = temperature_data.data.temp * 10;
-        (void)uorb_publish(UORB_TOPIC(mpu6050_sample), 0U, &message, sizeof(message));
+        (void)uorb_publish(ORB_ID(mpu6050_sample), &message);
         rt_thread_mdelay(1000U / MPU6050_SAMPLE_RATE_HZ);
     }
 }
@@ -78,6 +79,7 @@ static int ulog_mpu6050_init(void)
     }
     (void)rt_device_control(
         ctx->accel, RT_SENSOR_CTRL_SET_ODR, (void *)(rt_ubase_t)MPU6050_SAMPLE_RATE_HZ);
+    (void)uorb_advertise(ORB_ID(mpu6050_sample));
     ctx->thread = rt_thread_create("mpu_ulog", sample_thread, RT_NULL, 1024, 18, 10);
     if (ctx->thread == RT_NULL)
     {
